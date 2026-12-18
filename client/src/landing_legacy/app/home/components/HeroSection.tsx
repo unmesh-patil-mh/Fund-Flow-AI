@@ -243,7 +243,7 @@ export default function HeroSection() {
 
             {/* CTA Buttons */}
             <div className="hero-stagger-4 flex flex-wrap gap-4">
-              <button className="btn-primary px-8 py-4 rounded-xl font-display font-semibold text-sm flex items-center gap-2">
+              <button onClick={() => document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' })} className="btn-primary px-8 py-4 rounded-xl font-display font-semibold text-sm flex items-center gap-2">
                 <Icon name="PlayCircleIcon" size={18} variant="solid" />
                 Request Demo
               </button>
