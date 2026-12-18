@@ -133,25 +133,27 @@ app.use(errorHandler);
 // ─────────────────────────────────────────────
 // Start Server
 // ─────────────────────────────────────────────
-server.listen(config.port, async () => {
-  logger.info(`🚀 FundFlow AI server running on http://localhost:${config.port}`);
-  logger.info(`📡 Socket.io ready on ws://localhost:${config.port}`);
-  logger.info(`📋 API docs: http://localhost:${config.port}/api/health`);
-  if (config.demo.enabled) {
-    logger.info("🎮 DEMO MODE is enabled — auth bypass active");
-  }
+if (!process.env.VERCEL) {
+  server.listen(config.port, async () => {
+    logger.info(`🚀 FundFlow AI server running on http://localhost:${config.port}`);
+    logger.info(`📡 Socket.io ready on ws://localhost:${config.port}`);
+    logger.info(`📋 API docs: http://localhost:${config.port}/api/health`);
+    if (config.demo.enabled) {
+      logger.info("🎮 DEMO MODE is enabled — auth bypass active");
+    }
 
-  // Warm up Ollama (preload model into GPU VRAM so first Ask AI call is fast)
-  try {
-    const { warmupOllama } = require("./services/llmService");
-    await warmupOllama();
-  } catch (err) {
-    logger.warn("Ollama warmup skipped:", err.message);
-  }
+    // Warm up Ollama (preload model into GPU VRAM so first Ask AI call is fast)
+    try {
+      const { warmupOllama } = require("./services/llmService");
+      await warmupOllama();
+    } catch (err) {
+      logger.warn("Ollama warmup skipped:", err.message);
+    }
 
-  // Start preemptive fraud detection engine
-  preemptiveEngine.start();
-});
+    // Start preemptive fraud detection engine
+    preemptiveEngine.start();
+  });
+}
 
 // Graceful shutdown
 process.on("SIGTERM", async () => {
@@ -161,6 +163,6 @@ process.on("SIGTERM", async () => {
   server.close(() => process.exit(0));
 });
 
-module.exports = { app, server, io };
+module.exports = app;
 
 // nodemon trigger
