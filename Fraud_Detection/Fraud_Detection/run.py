@@ -22,11 +22,13 @@ def main():
     print(f"  Live Feed: ws://{API_HOST}:{API_PORT}/ws/live-feed")
     print("\n" + "=" * 60)
 
+    reload_enabled = os.getenv("UVICORN_RELOAD", "false").lower() == "true"
+
     uvicorn.run(
         "api.main:app",
         host=API_HOST,
         port=API_PORT,
-        reload=True,
+        reload=reload_enabled,
         log_level="info",
     )
 
