@@ -789,7 +789,7 @@ export default function InvestigationsPage() {
               </div>
               <div>
                 <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Link Alerts (optional)</label>
-                <ScrollArea className="max-h-32 border rounded-lg p-2">
+                <ScrollArea className="h-32 overflow-y-auto border rounded-lg p-2">
                   <div className="space-y-1">
                     {availableAlerts.length === 0 ? (
                       <p className="text-xs text-muted-foreground text-center py-2">No unlinked alerts available</p>

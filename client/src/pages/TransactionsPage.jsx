@@ -247,6 +247,8 @@ export default function TransactionsPage() {
               <SelectItem value="NEFT">NEFT</SelectItem>
               <SelectItem value="IMPS">IMPS</SelectItem>
               <SelectItem value="RTGS">RTGS</SelectItem>
+              <SelectItem value="CASH_WITHDRAWAL">CASH_WITHDRAWAL</SelectItem>
+              <SelectItem value="CASH_DEPOSIT">CASH_DEPOSIT</SelectItem>
             </SelectContent>
           </Select>
           <Button variant="outline" disabled={loading} onClick={async () => {

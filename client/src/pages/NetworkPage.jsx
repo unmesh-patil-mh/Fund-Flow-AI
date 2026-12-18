@@ -358,7 +358,7 @@ export default function NetworkPage() {
                 <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
                   <div className="text-center">
                     <NetworkIcon className="h-10 w-10 mx-auto mb-2 opacity-30" />
-                    <p>Select an account to visualize its fund flow</p>
+                    <p>{tab === "mule" ? "No mule network data loaded" : "Select an account to visualize its fund flow"}</p>
                   </div>
                 </div>
               )}
